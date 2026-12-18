@@ -1,0 +1,228 @@
+/*!
+ * AXION Hub — Holiday Theme (Christmas 2026 / New Year 2027)
+ * Additive stylesheet. The core styles.css stays untouched.
+ * Activated by html[data-holiday="christmas"|"newyear"] (see assets/js/holiday.js).
+ */
+
+/* ---------- shared ---------- */
+
+.holiday-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.holiday-particle {
+  position: absolute;
+  top: -12vh;
+  display: block;
+  line-height: 1;
+  will-change: transform;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-name: holiday-fall;
+}
+
+@keyframes holiday-fall {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  to   { transform: translate3d(0, 112vh, 0) rotate(360deg); }
+}
+
+.holiday-card {
+  position: fixed;
+  z-index: 45;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  animation: holiday-card-in .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes holiday-card-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.holiday-card-icon {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.holiday-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.holiday-card-title {
+  font-size: .98rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.holiday-card-body {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.holiday-card-close {
+  flex: 0 0 auto;
+  margin: -4px -6px 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.holiday-card-close:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.holiday-card-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 🎄 Christmas 2026 ---------- */
+
+html[data-holiday="christmas"] {
+  --accent: #ff6b35;
+  --accent-2: #ffd700;
+  --holiday-snow: #ffffff;
+  --holiday-gold: #ffd700;
+  --holiday-red: #c62828;
+}
+
+html[data-holiday="christmas"] body {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 107, 53, .14), transparent 32%),
+    radial-gradient(circle at 90% 8%, rgba(255, 215, 0, .12), transparent 30%),
+    var(--bg);
+}
+
+html[data-holiday="christmas"] .topbar {
+  border-bottom-color: color-mix(in srgb, var(--holiday-gold) 30%, var(--line));
+}
+
+html[data-holiday="christmas"] .brand-text b { color: var(--holiday-gold); }
+
+html[data-holiday="christmas"] .btn-primary {
+  background: linear-gradient(135deg, var(--holiday-red), var(--holiday-gold));
+  color: #1a0b06;
+}
+
+html[data-holiday="christmas"] .card-icon {
+  background: color-mix(in srgb, var(--holiday-red) 16%, transparent);
+  color: var(--holiday-gold);
+}
+
+html[data-holiday="christmas"] .hub-card::after {
+  background: radial-gradient(circle, color-mix(in srgb, var(--holiday-red) 26%, transparent), transparent 70%);
+}
+
+html[data-holiday="christmas"] .holiday-snow {
+  color: var(--holiday-snow);
+  text-shadow: 0 0 6px rgba(255, 255, 255, .45);
+}
+
+html[data-holiday="christmas"] .holiday-card {
+  border-color: color-mix(in srgb, var(--holiday-gold) 55%, var(--line));
+  box-shadow: 0 16px 44px rgba(198, 40, 40, .3);
+}
+
+/* ---------- 🎉 New Year 2027 ---------- */
+
+html[data-holiday="newyear"] {
+  --accent: #00d4ff;
+  --accent-2: #ff00c8;
+  --holiday-silver: #c9d4e3;
+  --holiday-blue: #1e3a8a;
+  --holiday-pink: #ec4899;
+}
+
+html[data-holiday="newyear"] body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0, 212, 255, .14), transparent 32%),
+    radial-gradient(circle at 88% 10%, rgba(236, 72, 153, .12), transparent 30%),
+    var(--bg);
+}
+
+html[data-holiday="newyear"] .topbar {
+  border-bottom-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+
+html[data-holiday="newyear"] .brand-text b { color: var(--accent); }
+
+html[data-holiday="newyear"] .btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--holiday-pink));
+  color: #04131a;
+}
+
+html[data-holiday="newyear"] .card-icon {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+html[data-holiday="newyear"] .hub-card::after {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%);
+}
+
+html[data-holiday="newyear"] .holiday-confetti {
+  border-radius: 2px;
+  box-shadow: 0 0 8px currentColor;
+}
+
+html[data-holiday="newyear"] .holiday-card {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: 0 16px 44px rgba(0, 212, 255, .28);
+}
+
+/* ---------- light theme tweaks ---------- */
+
+html[data-theme="light"][data-holiday="christmas"] .holiday-snow {
+  color: #b3261e;
+  text-shadow: none;
+}
+
+html[data-theme="light"][data-holiday="newyear"] .holiday-card {
+  box-shadow: 0 16px 44px rgba(30, 58, 138, .18);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 650px) {
+  .holiday-card {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 14px 15px;
+    border-radius: 16px;
+  }
+  .holiday-card-title { font-size: .92rem; }
+  .holiday-card-body { font-size: .8rem; }
+}
+
+/* ---------- motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-layer { display: none; }
+  .holiday-card { animation: none; }
+}

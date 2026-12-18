@@ -93,6 +93,9 @@
       const open = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-label', open ? t('common.menuClose') : t('common.menuOpen'));
     }
+
+    // Let the holiday module re-render its greeting text in the new language.
+    document.dispatchEvent(new CustomEvent('axion:languagechange', { detail: { lang } }));
   }
 
   function normalizePath(pathname) {
